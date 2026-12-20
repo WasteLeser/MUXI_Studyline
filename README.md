@@ -215,7 +215,7 @@
 <details>
 <summary>第七周主线任务</summary>
 
-- [x] 学习 MVC 架构、GORM、ER 图与 UML 图，并完成学校图书馆系统后端服务（Gin + GORM + MySQL）
+- [x] 学习 MVC 架构、GORM、ER 图与 UML 图，并完成学校图书馆系统后端服务（Gin + GORM + MySQL）我操，忘记MVC架构了
 
 接口说明详见 [`7thWeekTask/library-system`](7thWeekTask/README.md)
 

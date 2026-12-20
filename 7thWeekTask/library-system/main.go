@@ -1,5 +1,7 @@
 package main
 
+
+//我操原来要用MVC架构。
 import (
 	"database/sql"
 	"fmt"
