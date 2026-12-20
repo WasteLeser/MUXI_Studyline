@@ -1,6 +1,8 @@
 package main
 
 //此版本有部分功能的完善借助了ai
+
+//我操原来要用MVC架构。
 import (
 	"database/sql"
 	"fmt"
