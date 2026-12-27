@@ -1,0 +1,13 @@
+[Unit]
+Description=Library System (Gin + GORM)
+After=network.target mysql.service
+
+[Service]
+WorkingDirectory=/opt/library-system
+ExecStart=/opt/library-system/library-system
+EnvironmentFile=/etc/library-system.env
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

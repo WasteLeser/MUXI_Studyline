@@ -95,4 +95,3 @@ func main() {
 	http.HandleFunc("/updatePassword", updatePassword)
 	http.ListenAndServe(":8080", nil)
 }
-

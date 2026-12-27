@@ -1,0 +1,113 @@
+# 接口测试脚本（VS Code 安装 REST Client 扩展后，点击每个请求上方的 Send Request）
+# 云服务器地址；本机测试可改成 http://127.0.0.1:8080
+@baseUrl = http://101.132.177.67:8080
+
+### 1. 管理员登录（运行后会自动记下 token）
+# @name adminLogin
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. 获取当前用户信息（包含 role）
+GET {{baseUrl}}/api/me
+Authorization: {{adminLogin.response.body.$.token}}
+
+### 3. 查看全部图书（需要登录）
+GET {{baseUrl}}/api/books
+Authorization: {{adminLogin.response.body.$.token}}
+
+### 4. 管理员新增图书
+# @name createBook
+POST {{baseUrl}}/api/books
+Authorization: {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "title": "Go 语言圣经",
+  "author": "Alan Donovan",
+  "stock": 3
+}
+
+### 5. 查看刚新增的书
+GET {{baseUrl}}/api/books/{{createBook.response.body.$.data.ID}}
+Authorization: {{adminLogin.response.body.$.token}}
+
+### 6. 管理员修改图书
+PUT {{baseUrl}}/api/books/{{createBook.response.body.$.data.ID}}
+Authorization: {{adminLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "title": "Go 语言圣经（第 2 版）",
+  "stock": 5
+}
+
+### 7. 注册普通用户
+POST {{baseUrl}}/api/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "pass123"
+}
+
+### 8. 普通用户登录
+# @name userLogin
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "pass123"
+}
+
+### 9. 普通用户查看图书
+GET {{baseUrl}}/api/books
+Authorization: {{userLogin.response.body.$.token}}
+
+### 10. 普通用户借书
+POST {{baseUrl}}/api/borrow
+Authorization: {{userLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "book_id": {{createBook.response.body.$.data.ID}}
+}
+
+### 11. 普通用户查看自己的借阅记录
+GET {{baseUrl}}/api/borrows
+Authorization: {{userLogin.response.body.$.token}}
+
+### 12. 普通用户还书
+POST {{baseUrl}}/api/return
+Authorization: {{userLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "book_id": {{createBook.response.body.$.data.ID}}
+}
+
+### 13. 管理员查看全部借阅记录
+GET {{baseUrl}}/api/borrows
+Authorization: {{adminLogin.response.body.$.token}}
+
+### 14. 管理员删除图书
+DELETE {{baseUrl}}/api/books/{{createBook.response.body.$.data.ID}}
+Authorization: {{adminLogin.response.body.$.token}}
+
+### 15. 未登录访问（应返回 401）
+GET {{baseUrl}}/api/books
+
+### 16. 普通用户新增图书（应返回 403）
+POST {{baseUrl}}/api/books
+Authorization: {{userLogin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "title": "无权限新增",
+  "stock": 1
+}

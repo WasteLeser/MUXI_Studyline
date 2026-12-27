@@ -1,11 +1,14 @@
 ## 接口
 
+[运行说明](library-system/README.md) · [前端对接](library-system/FRONTEND.md)
+
 需要登录的接口在请求头里带 `Authorization: <token>`（登录返回的 token）。
 
 | 方法 | 路径 | 权限 | 请求体 |
 |---|---|---|---|
 | POST | `/api/register` | 公开 | `{"username":"tom","password":"123456"}` |
 | POST | `/api/login` | 公开 | `{"username":"tom","password":"123456"}` |
+| GET | `/api/me` | 登录 | — |
 | GET | `/api/books` | 登录 | — |
 | GET | `/api/books/:id` | 登录 | — |
 | POST | `/api/books` | 管理员 | `{"title":"Go语言","author":"张三","stock":3}` |
